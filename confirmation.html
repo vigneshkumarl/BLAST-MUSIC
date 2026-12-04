@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful - MusicBlast</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🎵 MusicBlast</div>
+    </header>
+
+
+    <section class="confirmation">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Registration Successful!</h1>
+
+        <p>
+            Congratulations! Your registration for MusicBlast
+            has been completed successfully.
+        </p>
+
+        <div class="user-details" id="userDetails"></div>
+
+        <h2>🎶 Get Ready to Feel the Beat!</h2>
+
+        <a href="./index.html" class="main-btn">
+    Back to Home
+</a>
+
+    </section>
+
+
+    <script>
+
+        let name = localStorage.getItem("userName");
+        let email = localStorage.getItem("userEmail");
+        let category = localStorage.getItem("userCategory");
+        let tickets = localStorage.getItem("userTickets");
+
+        if (name && email && category && tickets) {
+
+            document.getElementById("userDetails").innerHTML = `
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Category:</strong> ${category}</p>
+                <p><strong>Tickets:</strong> ${tickets}</p>
+            `;
+
+        } else {
+
+            document.getElementById("userDetails").innerHTML =
+                "<p>No registration details found.</p>";
+
+        }
+
+    </script>
+
+</body>
+</html>

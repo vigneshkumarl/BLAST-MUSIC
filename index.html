@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicBlast - Music Festival</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🎵 MusicBlast</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#events">Events</a>
+            <a href="#trailer">Trailer</a>
+            <a href="#about">About</a>
+        </nav>
+       <a href="#" class="nav-btn open-registration">Register</a>
+    </header>
+    <section class="search-section">
+        <input type="text" id="searchInput"
+        placeholder="Search for music events, artists...">
+        <button onclick="searchEvents()">Search</button>
+    </section>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">THE BIGGEST MUSIC FESTIVAL OF 2026</p>
+            <h1>
+                FEEL THE BEAT.<br>
+                <span>LIVE THE MOMENT.</span>
+            </h1>
+            <p>
+                Experience unlimited music, amazing performances,
+                incredible artists and unforgettable memories.
+            </p>
+            <a href="#events" class="main-btn">Explore Events</a>
+           <a href="#" class="outline-btn open-registration">Register Now</a>
+        </div>
+    </section>
+    <section class="categories" id="categories">
+        <h2>Explore Music Categories</h2>
+        <div class="category-container">
+            <div class="category-card">🎧<p>EDM</p></div>
+            <div class="category-card">🎸<p>Rock</p></div>
+            <div class="category-card">🎤<p>Pop</p></div>
+            <div class="category-card">🎵<p>Hip-Hop</p></div>
+            <div class="category-card">🎹<p>Classical</p></div>
+        </div>
+    </section>
+    <section class="events" id="events">
+        <h2>🔥 Upcoming Music Events</h2>
+        <div class="event-container">
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600"
+                alt="EDM Festival">
+                <div class="event-info">
+                    <h3>EDM Night</h3>
+                    <p>📅 December 20, 2026</p>
+                    <p>📍 Chennai</p>
+                  <a href="#" class="open-registration">Book Tickets</a>
+                </div>
+            </div>
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600"
+                alt="Rock Concert">
+                <div class="event-info">
+                    <h3>Rock Festival</h3>
+                    <p>📅 December 25, 2026</p>
+                    <p>📍 Coimbatore</p>
+                    <a href="#" class="open-registration">Book Tickets</a>
+                </div>
+            </div>
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600"
+                alt="Pop Music">
+
+                <div class="event-info">
+                    <h3>Pop Music Live</h3>
+                    <p>📅 December 28, 2026</p>
+                    <p>📍 Bangalore</p>
+                    <a href="#" class="open-registration">Book Tickets</a>
+                </div>
+            </div>
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600"
+                alt="DJ Night">
+                <div class="event-info">
+                    <h3>DJ Night</h3>
+                    <p>📅 January 05, 2027</p>
+                    <p>📍 Hyderabad</p>
+                   <a href="#" class="open-registration">Book Tickets</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="countdown">
+        <h2>🎉 MusicBlast Festival Starts In</h2>
+        <div class="timer">
+            <div>
+                <h1 id="days">00</h1>
+                <p>Days</p>
+            </div>
+            <div>
+                <h1 id="hours">00</h1>
+                <p>Hours</p>
+            </div>
+            <div>
+                <h1 id="minutes">00</h1>
+                <p>Minutes</p>
+            </div>
+            <div>
+                <h1 id="seconds">00</h1>
+                <p>Seconds</p>
+            </div>
+        </div>
+        <a href="#" class="main-btn open-registration">
+            Join the Festival
+        </a>
+    </section>
+    <section class="trailer" id="trailer">
+        <h2>🎬 Experience the MusicBlast Vibe</h2>
+        <p>Watch our festival trailer and feel the energy!</p>
+        <video controls width="80%">
+            <source src="assets/videos/trailer.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+    <section class="about" id="about">
+        <h2>About MusicBlast</h2>
+        <p>
+            MusicBlast is a celebration of music, energy and creativity.
+            Experience live performances, discover talented artists
+            and enjoy unforgettable musical moments.
+        </p>
+    </section>
+    <!-- Registration Popup -->
+<div class="modal" id="registrationModal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" id="closeModal">&times;</span>
+
+        <h1>🎵 Join MusicBlast</h1>
+        <p>Register now and experience the music!</p>
+
+        <form id="registrationForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                   placeholder="Enter 10-digit phone number"
+                   pattern="[6-9][0-9]{9}" required>
+
+            <label>Music Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="EDM">EDM</option>
+                <option value="Rock">Rock</option>
+                <option value="Pop">Pop</option>
+                <option value="Hip-Hop">Hip-Hop</option>
+                <option value="Classical">Classical</option>
+            </select>
+
+            <label>Number of Tickets</label>
+            <input type="number" id="tickets"
+                   min="1" max="5" required>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">
+                    I agree to the terms and conditions.
+                </label>
+            </div>
+
+            <p id="errorMessage"></p>
+
+            <button type="submit">Complete Registration</button>
+
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
